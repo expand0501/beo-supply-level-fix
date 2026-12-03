@@ -1,0 +1,50 @@
+-- BEO Supply Level Fix 1.0.0 by Expand
+-- Patch for GAMMA Balanced Economy Overhaul (B.E.O.) v1.0.
+-- B.E.O. names the supply sections of the Duty trader and of the Freedom trader supplies_duty_1..5 and
+-- supplies_freedom_1..5. trader_autoinject.supply_level(npc, true) (used by many trader-stock mods) takes the number
+-- from the 2nd "_" part of the section name: "supplies_3" -> 3, but "supplies_duty_3" -> "duty" -> nil, so every
+-- caller falls back to level 1 (or injects nothing). This script wraps supply_level and reads the trailing number:
+--   as_number = true : supplies_duty_3 -> 3
+--   as_number = false: supplies_duty_3 -> "supplies_3" (the section name mods look up in their own trade files)
+-- Names that already work ("supplies_3") pass through untouched. No effect without B.E.O.
+-- Log tag: [BEO-fix]
+
+local TAG = "[BEO-fix] "
+local string_match = string.match
+
+local orig_supply_level
+local installed = false
+
+-- "supplies_duty_3" -> 3; nil for "supplies_3" and anything that is not <prefix>_<faction>_<number>
+local function level_of(name)
+	local n = string_match(name, "^supplies_[%w_]-_(%d+)$")
+	return n and tonumber(n)
+end
+
+local function supply_level(npc, as_number)
+	local res = orig_supply_level(npc, as_number)
+	if as_number then
+		if res ~= nil then return res end
+		local name = orig_supply_level(npc, false)
+		if type(name) == "string" then return level_of(name) end
+		return nil
+	end
+	if type(res) == "string" then
+		local n = level_of(res)
+		if n then return "supplies_" .. n end
+	end
+	return res
+end
+
+function on_game_start()
+	if installed then return end
+	local m = trader_autoinject
+	if not (m and type(m.supply_level) == "function") then
+		printf("%strader_autoinject.supply_level not found, fix not installed", TAG)
+		return
+	end
+	orig_supply_level = m.supply_level
+	m.supply_level = supply_level
+	installed = true
+	printf("%ssupply_level patched", TAG)
+end
