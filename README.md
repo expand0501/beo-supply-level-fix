@@ -2,7 +2,7 @@
 
 A patch for **GAMMA Balanced Economy Overhaul (B.E.O.) v1.0** for S.T.A.L.K.E.R. Anomaly G.A.M.M.A., by Expand.
 
-**[Download](https://github.com/expand0501/beo-supply-level-fix/releases)** · [Русский](#русский)
+**[Download the latest version](https://github.com/expand0501/beo-supply-level-fix/releases/latest)** · [Русский](#русский)
 
 With B.E.O. the **Duty trader** and the **Freedom trader (Ashot)** never moved past the first supply level, however
 high your reputation was.
@@ -52,7 +52,7 @@ do not use it commercially and keep the same license.
 
 Патч для **GAMMA Balanced Economy Overhaul (B.E.O.) v1.0** (S.T.A.L.K.E.R. Anomaly G.A.M.M.A.), автор Expand.
 
-**[Скачать](https://github.com/expand0501/beo-supply-level-fix/releases)**
+**[Скачать последнюю версию](https://github.com/expand0501/beo-supply-level-fix/releases/latest)**
 
 С B.E.O. **торговец Долга** и **торговец Свободы (Ашот)** не поднимались выше первого уровня поставок, как бы высока
 ни была репутация.
