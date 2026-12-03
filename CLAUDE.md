@@ -26,9 +26,11 @@ In `mod.json`, both readmes (title + history), the script header.
 ## Open items
 - In-game autotest not written yet (`tools\autotest`, skill `gamma-autotest`): set Duty goodwill >= 1000, call
   `trader_autoinject.supply_level(<Voronin>, true)` -> 3, string mode -> `supplies_3`; same for Freedom (Ashot).
-- Side finding, NOT fixed here: B.E.O.'s `mod_trade_freedom_zzz_faction_tiers.ltx` overrides `![supplies_N]` and is
-  named for `trade_freedom.ltx`, while the Freedom config that carries the `supplies_freedom_N` sections is
-  `trade_freedom_ashot.ltx`. Needs an in-game/config check whether Ashot's tiers get the intended tier files.
+- Freedom tier files (checked 2026-12-04, resolved: probably no bug): B.E.O.'s `mod_trade_freedom_zzz_faction_tiers.ltx` and
+  `mod_trade_freedom_zz_guns_outfits.ltx` patch `trade_freedom.ltx` (DLTX name rule, verified in `Xr_ini.cpp`), the plain
+  `supplies_N` trader used by e.g. `mil_smart_terrain_7_10` (verified). Ashot uses `trade_freedom_ashot.ltx`
+  (G.A.M.M.A. Economy's `jup_a6_freedom_trader_ashot.ltx`, verified), which B.E.O. ships whole with its own
+  `supplies_freedom_N` sections (inference: stock inline, not through the tier files). Not checked in game.
 - Black Market / PPP patch `supplies_1..5` of `trade_duty`; they never reach B.E.O.'s `supplies_duty_N` (probably
   intended by B.E.O.).
 
